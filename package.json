@@ -42,7 +42,12 @@
       {
         "language": "grum",
         "scopeName": "source.grum",
-        "path": "./syntaxes/grum.tmLanguage.json"
+        "path": "./syntaxes/grum.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.javascript": "javascript",
+          "meta.embedded.block.typescript": "typescript",
+          "meta.embedded.block.css": "css"
+        }
       },
       {
         "scopeName": "grum.runes.injection",
