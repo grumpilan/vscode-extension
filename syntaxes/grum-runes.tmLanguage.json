@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Grumpilan Runes Injection",
+  "scopeName": "grum.runes.injection",
+  "injectionSelector": "L:source.js -comment -(string - meta.template.expression), L:source.ts -comment -(string - meta.template.expression)",
+  "patterns": [
+    { "include": "#runes" }
+  ],
+  "repository": {
+    "runes": {
+      "patterns": [
+        {
+          "match": "(?<![.\\w$])\\$(?:state(?:\\.(?:raw|snapshot))?|derived(?:\\.by)?|effect|props|bindable)\\b",
+          "name": "support.function.rune.grum"
+        }
+      ]
+    }
+  }
+}
