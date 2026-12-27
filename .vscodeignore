@@ -5,5 +5,15 @@ node_modules/**
 *.vsix
 debug.log
 src/**
+tests/**
+docs-dev/**
 webpack.config.js
 scripts/
+tsconfig.json
+tsconfig.build.json
+tsconfig.test.json
+jsconfig.json
+PRD.md
+DESIGN.md
+AGENT.md
+PROMPT.md

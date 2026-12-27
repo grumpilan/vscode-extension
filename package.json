@@ -76,7 +76,7 @@
     "test": "npm run check && tsc -p tsconfig.test.json && node --test .vscode-test/unit/tests/analyzer.test.js",
     "merge-docs": "node scripts/merge-docs.js",
     "minify-docs": "node scripts/minify-docs.js",
-    "compile": "npm run merge-docs && npm run minify-docs && webpack --mode production",
+    "compile": "npm run merge-docs && npm run minify-docs && tsc -p tsconfig.build.json && webpack --mode production",
     "package": "npm run compile && npx --yes @vscode/vsce package"
   },
   "devDependencies": {

@@ -22,7 +22,7 @@ class CopyDocsPlugin {
 module.exports = {
   mode: "production",
   target: "node",
-  entry: "./src/extension.js",
+  entry: "./.vscode-test/build/extension.js",
   output: {
     path: path.resolve(__dirname, "out"),
     filename: "extension.js",
