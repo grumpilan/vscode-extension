@@ -1,6 +1,6 @@
 {
-  "name": "grumpilan",
-  "displayName": "Grumpilan",
+  "name": "grumpilan-vscode",
+  "displayName": "Grumpilan for VS Code",
   "description": "extension untuk framework Grumpilan",
   "version": "0.0.1",
   "icon": "icon.ico",
@@ -14,13 +14,58 @@
     "vscode": "^1.85.0"
   },
   "categories": [
-    "Other"
+    "Programming Languages",
+    "Snippets"
   ],
   "activationEvents": [
-    "onLanguage:javascript"
+    "onLanguage:grum",
+    "onCommand:grumpilan.createComponent",
+    "workspaceContains:**/*.grum.js",
+    "workspaceContains:**/*.grum.ts"
   ],
   "main": "./out/extension.js",
-  "contributes": {},
+  "contributes": {
+    "languages": [
+      {
+        "id": "grum",
+        "aliases": [
+          "Grumpilan",
+          "grum"
+        ],
+        "extensions": [
+          ".grum"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "grum",
+        "scopeName": "source.grum",
+        "path": "./syntaxes/grum.tmLanguage.json"
+      },
+      {
+        "scopeName": "grum.runes.injection",
+        "injectTo": [
+          "source.js",
+          "source.ts"
+        ],
+        "path": "./syntaxes/grum-runes.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "grum",
+        "path": "./snippets/grum.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "grumpilan.createComponent",
+        "title": "Grumpilan: Create New Component (.grum)"
+      }
+    ]
+  },
   "scripts": {
     "check": "node --check src/extension.js && node --check src/hoverProvider.js && node --check src/docsLoader.js",
     "test": "npm run check",
@@ -31,6 +76,7 @@
   },
   "devDependencies": {
     "@types/vscode": "^1.85.0",
+    "typescript": "^7.1.2",
     "webpack": "^5.90.0",
     "webpack-cli": "^5.1.0"
   }
