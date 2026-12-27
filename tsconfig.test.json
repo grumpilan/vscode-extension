@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "./.vscode-test/unit",
+    "types": ["node"]
+  },
+  "include": [
+    "src/data/**/*.ts",
+    "src/utils/**/*.ts",
+    "tests/**/*.ts"
+  ]
+}
