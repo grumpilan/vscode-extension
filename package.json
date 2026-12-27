@@ -1,0 +1,37 @@
+{
+  "name": "grumpilan",
+  "displayName": "Grumpilan",
+  "description": "extension untuk framework Grumpilan",
+  "version": "0.0.1",
+  "icon": "icon.ico",
+  "publisher": "udenbaguse",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/grumpilan/vscode-extension.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {},
+  "scripts": {
+    "check": "node --check src/extension.js && node --check src/hoverProvider.js && node --check src/docsLoader.js",
+    "test": "npm run check",
+    "merge-docs": "node scripts/merge-docs.js",
+    "minify-docs": "node scripts/minify-docs.js",
+    "compile": "npm run merge-docs && npm run minify-docs && webpack --mode production",
+    "package": "npm run compile && npx --yes @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.0"
+  }
+}
