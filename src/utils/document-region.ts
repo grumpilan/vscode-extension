@@ -36,6 +36,32 @@ export function isUniversalReactivityFile(fileName: string): boolean {
 }
 
 /**
+ * Determines whether a VS Code language ID represents a Grumpilan Universal
+ * Reactivity module (`grum-js` or `grum-ts`).
+ *
+ * @param languageId - VS Code document language identifier.
+ * @returns `true` if `languageId` is `grum-js` or `grum-ts`.
+ */
+export function isUniversalReactivityLanguage(languageId: string): boolean {
+  return languageId === 'grum-js' || languageId === 'grum-ts';
+}
+
+/**
+ * Determines whether a document should be treated as a Grumpilan Universal
+ * Reactivity script module (either via language ID or file extension).
+ *
+ * @param languageId - VS Code document language identifier.
+ * @param fileName - Absolute or relative file path of the document.
+ * @returns `true` for `.grum.js` / `.grum.ts` modules and `grum-js` / `grum-ts` buffers.
+ */
+export function isUniversalReactivityDocument(
+  languageId: string,
+  fileName: string,
+): boolean {
+  return isUniversalReactivityLanguage(languageId) || isUniversalReactivityFile(fileName);
+}
+
+/**
  * Finds the index of the `>` closing an HTML-like opening tag while ignoring
  * `>` characters inside single- or double-quoted attribute values.
  *

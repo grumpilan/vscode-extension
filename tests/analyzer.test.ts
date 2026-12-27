@@ -1,6 +1,11 @@
 import { describe, it } from 'node:test';
 import * as assert from 'node:assert/strict';
-import { getCursorRegion, isUniversalReactivityFile } from '../src/utils/document-region';
+import {
+  getCursorRegion,
+  isUniversalReactivityDocument,
+  isUniversalReactivityFile,
+  isUniversalReactivityLanguage,
+} from '../src/utils/document-region';
 import { analyzeGrumDocument } from '../src/utils/grum-analyzer';
 
 describe('document-region', () => {
@@ -68,11 +73,18 @@ describe('document-region', () => {
     assert.equal(getCursorRegion(doc, doc.length + 100), 'template');
   });
 
-  it('detects universal reactivity filenames', () => {
+  it('detects universal reactivity filenames and language IDs', () => {
     assert.equal(isUniversalReactivityFile('/app/store.grum.js'), true);
     assert.equal(isUniversalReactivityFile('/app/store.grum.TS'), true);
     assert.equal(isUniversalReactivityFile('/app/store.js'), false);
     assert.equal(isUniversalReactivityFile('/app/Counter.grum'), false);
+    assert.equal(isUniversalReactivityLanguage('grum-js'), true);
+    assert.equal(isUniversalReactivityLanguage('grum-ts'), true);
+    assert.equal(isUniversalReactivityLanguage('javascript'), false);
+    assert.equal(isUniversalReactivityLanguage('typescript'), false);
+    assert.equal(isUniversalReactivityDocument('grum-js', 'Untitled-1'), true);
+    assert.equal(isUniversalReactivityDocument('javascript', '/app/index.js'), false);
+    assert.equal(isUniversalReactivityDocument('typescript', '/app/index.ts'), false);
   });
 });
 

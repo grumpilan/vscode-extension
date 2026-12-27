@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { GRUM_DOCS, type GrumDocEntry } from '../data/grum-docs';
-import { getCursorRegion, isUniversalReactivityFile } from '../utils/document-region';
+import { getCursorRegion, isUniversalReactivityDocument } from '../utils/document-region';
 
 /**
  * Trigger characters registered for Grumpilan autocompletion.
@@ -125,7 +125,7 @@ export class GrumCompletionProvider implements vscode.CompletionItemProvider {
     document: vscode.TextDocument,
     position: vscode.Position,
   ): vscode.CompletionItem[] {
-    const universal = isUniversalReactivityFile(document.fileName);
+    const universal = isUniversalReactivityDocument(document.languageId, document.fileName);
     if (!universal && document.languageId !== 'grum') {
       return [];
     }

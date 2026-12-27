@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Grumpilan TypeScript",
+  "scopeName": "source.grum.ts",
+  "fileTypes": ["grum.ts"],
+  "patterns": [
+    { "include": "#runes" },
+    { "include": "source.ts" }
+  ],
+  "repository": {
+    "runes": {
+      "patterns": [
+        {
+          "match": "(?<![.\\w$])\\$(?:state(?:\\.(?:raw|snapshot))?|derived(?:\\.by)?|effect|props|bindable)\\b",
+          "name": "support.function.rune.grum"
+        }
+      ]
+    }
+  }
+}

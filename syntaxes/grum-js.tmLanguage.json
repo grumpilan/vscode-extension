@@ -1,10 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-  "name": "Grumpilan Runes Injection",
-  "scopeName": "grum.runes.injection",
-  "injectionSelector": "L:source.js -comment -(string - meta.template.expression), L:source.ts -comment -(string - meta.template.expression)",
+  "name": "Grumpilan JavaScript",
+  "scopeName": "source.grum.js",
+  "fileTypes": ["grum.js"],
   "patterns": [
-    { "include": "#runes" }
+    { "include": "#runes" },
+    { "include": "source.js" }
   ],
   "repository": {
     "runes": {

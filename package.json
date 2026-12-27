@@ -19,9 +19,9 @@
   ],
   "activationEvents": [
     "onLanguage:grum",
-    "onCommand:grumpilan.createComponent",
-    "workspaceContains:**/*.grum.js",
-    "workspaceContains:**/*.grum.ts"
+    "onLanguage:grum-js",
+    "onLanguage:grum-ts",
+    "onCommand:grumpilan.createComponent"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -36,6 +36,28 @@
           ".grum"
         ],
         "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "grum-js",
+        "aliases": [
+          "Grumpilan JavaScript",
+          "grum-js"
+        ],
+        "extensions": [
+          ".grum.js"
+        ],
+        "configuration": "./language-configuration-js.json"
+      },
+      {
+        "id": "grum-ts",
+        "aliases": [
+          "Grumpilan TypeScript",
+          "grum-ts"
+        ],
+        "extensions": [
+          ".grum.ts"
+        ],
+        "configuration": "./language-configuration-js.json"
       }
     ],
     "grammars": [
@@ -50,18 +72,28 @@
         }
       },
       {
-        "scopeName": "grum.runes.injection",
-        "injectTo": [
-          "source.js",
-          "source.ts"
-        ],
-        "path": "./syntaxes/grum-runes.tmLanguage.json"
+        "language": "grum-js",
+        "scopeName": "source.grum.js",
+        "path": "./syntaxes/grum-js.tmLanguage.json"
+      },
+      {
+        "language": "grum-ts",
+        "scopeName": "source.grum.ts",
+        "path": "./syntaxes/grum-ts.tmLanguage.json"
       }
     ],
     "snippets": [
       {
         "language": "grum",
         "path": "./snippets/grum.json"
+      },
+      {
+        "language": "grum-js",
+        "path": "./snippets/grum-runes.json"
+      },
+      {
+        "language": "grum-ts",
+        "path": "./snippets/grum-runes.json"
       }
     ],
     "commands": [

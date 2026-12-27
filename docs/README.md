@@ -8,10 +8,10 @@ Ekstensi resmi Visual Studio Code untuk pengembangan aplikasi menggunakan framew
   - Blok `<script>` (JavaScript) dan `<script lang="ts">` (TypeScript) dengan sorotan khusus Runes Grumpilan (`$state`, `$state.raw`, `$state.snapshot`, `$derived`, `$derived.by`, `$effect`, `$props`, `$bindable`).
   - Blok `<style>` dengan sorotan khusus `:global(...)`.
   - Template markup: tag HTML, komponen PascalCase (`<Navbar />`), `<grum:boundary>`, interpolasi `{...}`, event (`onclick={...}`), directive `bind:value` / `bind:checked`, serta blok kontrol `{#if}`, `{:else if}`, `{:else}`, `{/if}`, `{#each}`, `{/each}`, `{#snippet}`, `{/snippet}`, dan `{@render}`.
-  - Grammar injection untuk file Universal Reactivity (`.grum.js` dan `.grum.ts`).
+  - Grammar khusus terisolasi untuk file Universal Reactivity `.grum.js` (`grum-js`) dan `.grum.ts` (`grum-ts`)—**tidak** menyuntik atau aktif pada file `.js`/`.ts` biasa sehingga aman dipakai berdampingan dengan ekstensi JS/TS lain.
 - **Auto-Close, Komentar & Code Folding**
-  - Penutupan otomatis tanda kurung/kutip (`{}`, `[]`, `()`, `""`, `''`, `` `` ``, `<!-- -->`).
-  - Toggle komentar otomatis (`<!-- -->` di template, `//` & `/* */` di `<script>` / `<style>`).
+  - Penutupan otomatis tanda kurung/kutip (`{}`, `[]`, `()`, `""`, `''`, `` `` ``, `<!-- -->` di `.grum`, `/** */` di `.grum.js`/`.grum.ts`).
+  - Toggle komentar otomatis (`<!-- -->` di template `.grum`, `//` & `/* */` di `<script>`, `<style>`, `.grum.js`, dan `.grum.ts`).
   - Folding blok `<script>`, `<style>`, `{#if}...{/if}`, `{#each}...{/each}`, dan `{#snippet}...{/snippet}`.
 - **Autocomplete Kontekstual (`Ctrl+Space`)**
   - Saran Runes saat mengetik `$` di dalam `<script>` atau file `.grum.js` / `.grum.ts`.
@@ -25,7 +25,11 @@ Ekstensi resmi Visual Studio Code untuk pengembangan aplikasi menggunakan framew
 
 ## Daftar Code Snippets
 
-Ketik prefix berikut di file `.grum`, lalu tekan `Tab` atau `Enter`:
+Ketik prefix berikut, lalu tekan `Tab` atau `Enter`:
+
+- Di `.grum`: seluruh 11 snippet di bawah ini aktif.
+- Di `.grum.js` / `.grum.ts`: hanya snippet Runes (`gstate`, `gderived`, `geffect`, `gprops`, `gbind`) yang aktif.
+- Di `.js` / `.ts` biasa: tidak ada snippet atau aktivasi ekstensi.
 
 | Prefix | Kegunaan |
 | :--- | :--- |

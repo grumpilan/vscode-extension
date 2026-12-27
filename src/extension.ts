@@ -8,14 +8,17 @@ import { GrumDiagnosticsController } from './providers/diagnostics-provider';
 import { GrumHoverProvider } from './providers/hover-provider';
 
 /**
- * Document selector targeting `.grum` components (saved or untitled) as well
- * as Universal Reactivity modules (`.grum.js` and `.grum.ts`).
+ * Document selector targeting only `.grum` (`grum`), `.grum.js` (`grum-js`),
+ * and `.grum.ts` (`grum-ts`) buffers so standard `.js` / `.ts` files remain
+ * completely untouched.
  */
 const GRUM_DOCUMENT_SELECTOR: vscode.DocumentSelector = [
   { language: 'grum', scheme: 'file' },
   { language: 'grum', scheme: 'untitled' },
-  { language: 'javascript', pattern: '**/*.grum.js' },
-  { language: 'typescript', pattern: '**/*.grum.ts' },
+  { language: 'grum-js', scheme: 'file' },
+  { language: 'grum-js', scheme: 'untitled' },
+  { language: 'grum-ts', scheme: 'file' },
+  { language: 'grum-ts', scheme: 'untitled' },
 ];
 
 /**

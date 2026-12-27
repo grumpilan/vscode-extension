@@ -1,0 +1,39 @@
+{
+  "Grumpilan $state": {
+    "prefix": "gstate",
+    "body": [
+      "let ${1:state} = \\$state(${2:initialValue});$0"
+    ],
+    "description": "Deklarasi state reaktif dengan $state()"
+  },
+  "Grumpilan $derived": {
+    "prefix": "gderived",
+    "body": [
+      "let ${1:computed} = \\$derived(${2:expression});$0"
+    ],
+    "description": "Deklarasi nilai turunan reaktif dengan $derived()"
+  },
+  "Grumpilan $effect": {
+    "prefix": "geffect",
+    "body": [
+      "\\$effect(() => {",
+      "\t$1",
+      "});$0"
+    ],
+    "description": "Menjalankan efek samping reaktif dengan $effect()"
+  },
+  "Grumpilan $props": {
+    "prefix": "gprops",
+    "body": [
+      "let { ${1:prop} } = \\$props();$0"
+    ],
+    "description": "Menerima props komponen dengan $props()"
+  },
+  "Grumpilan $bindable": {
+    "prefix": "gbind",
+    "body": [
+      "let { ${1:value} = \\$bindable(${2:''}) } = \\$props();$0"
+    ],
+    "description": "Deklarasi prop two-way binding dengan $bindable()"
+  }
+}

@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import { GRUM_DOCS, type GrumDocEntry } from '../data/grum-docs';
 import {
   getCursorRegion,
-  isUniversalReactivityFile,
+  isUniversalReactivityDocument,
   scanTopLevelBlocks,
 } from '../utils/document-region';
 import { isInsideScriptCommentOrString } from '../utils/grum-analyzer';
@@ -124,7 +124,7 @@ export class GrumHoverProvider implements vscode.HoverProvider {
     document: vscode.TextDocument,
     position: vscode.Position,
   ): vscode.Hover | null {
-    const universal = isUniversalReactivityFile(document.fileName);
+    const universal = isUniversalReactivityDocument(document.languageId, document.fileName);
     if (!universal && document.languageId !== 'grum') {
       return null;
     }

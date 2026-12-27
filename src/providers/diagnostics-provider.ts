@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { isUniversalReactivityFile } from '../utils/document-region';
+import { isUniversalReactivityDocument } from '../utils/document-region';
 import {
   analyzeGrumDocument,
   type AnalyzeGrumOptions,
@@ -28,7 +28,10 @@ export const DIAGNOSTICS_COLLECTION_NAME = 'grumpilan';
  * @returns `true` for `.grum`, `.grum.js`, and `.grum.ts` documents.
  */
 function isGrumAnalyzableDocument(document: vscode.TextDocument): boolean {
-  return document.languageId === 'grum' || isUniversalReactivityFile(document.fileName);
+  return (
+    document.languageId === 'grum' ||
+    isUniversalReactivityDocument(document.languageId, document.fileName)
+  );
 }
 
 /**
@@ -111,7 +114,8 @@ export class GrumDiagnosticsController implements vscode.Disposable {
     }
 
     const isScriptOnly =
-      document.languageId !== 'grum' && isUniversalReactivityFile(document.fileName);
+      document.languageId !== 'grum' &&
+      isUniversalReactivityDocument(document.languageId, document.fileName);
     const findings = analyzeGrumDocument(document.getText(), { isScriptOnly });
     const diagnostics = findings.map((item) => toVscodeDiagnostic(document, item));
     this.collection.set(document.uri, diagnostics);

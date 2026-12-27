@@ -19,8 +19,8 @@ npm install
 - `src/utils/grum-analyzer.ts` — analyzer diagnostics pure TypeScript (tanpa impor `vscode`).
 - `src/providers/` — `CompletionItemProvider`, `HoverProvider`, dan `GrumDiagnosticsController`.
 - `src/commands/create-component.ts` — handler perintah `grumpilan.createComponent`.
-- `syntaxes/` — TextMate grammar utama (`grum.tmLanguage.json`) dan injection (`grum-runes.tmLanguage.json`).
-- `snippets/grum.json` — daftar code snippets `.grum`.
+- `syntaxes/` — TextMate grammar terisolasi untuk `grum` (`grum.tmLanguage.json`), `grum-js` (`grum-js.tmLanguage.json`), dan `grum-ts` (`grum-ts.tmLanguage.json`) tanpa `injectTo` ke `source.js`/`source.ts`.
+- `snippets/` — code snippets `.grum` (`grum.json`) dan snippet Runes untuk `.grum.js`/`.grum.ts` (`grum-runes.json`).
 - `tests/analyzer.test.ts` — unit test berbasis `node:test`.
 - `tsconfig.json`, `tsconfig.build.json`, `tsconfig.test.json` — konfigurasi TypeScript (`strict: true`).
 
