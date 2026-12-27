@@ -73,13 +73,14 @@
   },
   "scripts": {
     "check": "node --check src/extension.js && node --check src/hoverProvider.js && node --check src/docsLoader.js",
-    "test": "npm run check",
+    "test": "npm run check && tsc -p tsconfig.test.json && node --test .vscode-test/unit/tests/analyzer.test.js",
     "merge-docs": "node scripts/merge-docs.js",
     "minify-docs": "node scripts/minify-docs.js",
     "compile": "npm run merge-docs && npm run minify-docs && webpack --mode production",
     "package": "npm run compile && npx --yes @vscode/vsce package"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@types/vscode": "^1.85.0",
     "typescript": "^7.1.2",
     "webpack": "^5.90.0",
